@@ -34,3 +34,4 @@ env_prefix = "PSX_BIGOLBASS2"
 [diagnostics]
 game_id = "SLUS-01259"
 package_id = "slus-01259.diagnostics"
+allow_hd_textures = true
