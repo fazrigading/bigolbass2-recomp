@@ -1,11 +1,23 @@
 Big Ol' Bass 2 @VERSION@
 
-Launch BigOlBass2 on Windows, or the Linux build, and choose your
-legally owned Big Ol' Bass 2 disc when prompted. No game disc or retail BIOS
-image is included. OpenBIOS is bundled.
+Release Notes
+- Initial public release of the Big Ol' Bass 2 (SLUS-01259) recompilation.
+- Majority-native execution with OpenBIOS (retail BIOS optional).
+- `Dear ImGui` launcher: controls, video, mods, netplay.
+- Internal resolution starts at 4x; widescreen and PGXP enhancements available.
+- Preloaded Diagnostics mod (input recording + optional input display).
+- HD texture controls retained.
 
-Use the launcher to configure controls and mods. Internal Resolution starts
-at 4x on a fresh profile; its 1x through 32x choices remain subject to your
-GPU's texture and memory limits. Existing saved choices remain yours.
+How to Run
+- Launch BigOlBass2 on Windows, or the Linux build (AppImage), and choose your
+  legally owned Big Ol' Bass 2 disc when prompted.
+- No game disc or retail BIOS image is included, so add your own `SCPH1001.BIN`. OpenBIOS is bundled.
 
-Keep your native memory cards and settings when updating the application.
+Requirements
+- Windows 10+ or a modern Linux distribution.
+- A GPU supporting OpenGL (Vulkan experimental, software fallback available).
+- A legally obtained Big Ol' Bass 2 disc image (.cue + .bin, .iso, or .chd).
+
+Notes
+- Keep your native memory cards and settings when updating.
+- Retail PS1 BIOS images and game disc images are not distributed.
