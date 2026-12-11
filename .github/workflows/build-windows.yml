@@ -33,13 +33,13 @@ jobs:
       - name: Setup MSYS2 (MinGW toolchain)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-binutils
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-binutils
 
       - name: Fetch private assets (LFS)
         uses: actions/checkout@v7
@@ -57,13 +57,23 @@ jobs:
           Expand-Archive -Path disc.zip -DestinationPath disc -Force
           if (Test-Path assets/bios.bin) { Copy-Item assets/bios.bin bios.bin }
 
+      - name: Prepare disc (extract boot EXE)
+        shell: pwsh
+        run: |
+          python psxrecomp/tools/prepare_disc.py --config game.toml --project-root . "disc/Big Ol' Bass 2 (USA).cue"
+
+      - name: Verify toolchain
+        shell: pwsh
+        run: |
+          Get-ChildItem C:\msys64\ucrt64\bin\cmake.exe, C:\msys64\ucrt64\bin\ninja.exe, C:\msys64\ucrt64\bin\gcc.exe
+
       - name: Package
         shell: pwsh
         run: |
           $biosArg = @()
           if (Test-Path bios.bin) { $biosArg = @("--bios", "bios.bin") }
           python psxrecomp/tools/package_title_release.py --root . --channel ${{ inputs.channel }} `
-            --platform windows --toolchain-bin C:\msys64\mingw64\bin @biosArg
+            --platform windows --toolchain-bin C:\msys64\ucrt64\bin @biosArg
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
