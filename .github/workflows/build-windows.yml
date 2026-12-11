@@ -30,22 +30,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Setup MSYS2 (UCRT64)
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: UCRT64
-          update: false
-          install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-cmake
-            mingw-w64-ucrt-x86_64-ninja
-            mingw-w64-ucrt-x86_64-binutils
-            mingw-w64-ucrt-x86_64-zlib
-
-      - name: Verify toolchain
+      - name: Install MSYS2 + toolchain
         shell: pwsh
         run: |
-          Get-ChildItem C:\msys64\ucrt64\bin\cmake.exe, C:\msys64\ucrt64\bin\ninja.exe, C:\msys64\ucrt64\bin\gcc.exe, C:\msys64\ucrt64\bin\zlib1.dll -ErrorAction SilentlyContinue
+          $installer = "msys2-x86_64-latest.exe"
+          Invoke-WebRequest -Uri "https://github.com/msys2/msys2-installer/releases/latest/download/$installer" -OutFile $installer
+          Start-Process -FilePath $installer -ArgumentList "install","--confirm-command","--accept-messages","--root","C:\msys64" -Wait
+          & "C:\msys64\usr\bin\bash.exe" -lc "pacman -Sy --noconfirm && pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-binutils mingw-w64-ucrt-x86_64-zlib"
+          if (-not (Test-Path "C:\msys64\ucrt64\bin\cmake.exe")) { throw "cmake not installed" }
           echo "TOOLCHAIN_BIN=C:\msys64\ucrt64\bin" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Fetch private assets (LFS)
