@@ -30,16 +30,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Setup MSYS2 (MinGW toolchain)
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: UCRT64
-          update: true
-          install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-cmake
-            mingw-w64-ucrt-x86_64-ninja
-            mingw-w64-ucrt-x86_64-binutils
+      - name: Download bundled toolchain
+        shell: pwsh
+        run: |
+          $url = "https://github.com/RetroPortingToolKit/RetroPorting-Toolchains/releases/latest/download/cmake-clang-v1-windows-x64.zip"
+          Invoke-WebRequest -Uri $url -OutFile toolchain.zip
+          Expand-Archive -Path toolchain.zip -DestinationPath toolchain -Force
+          $bin = (Get-ChildItem -Path toolchain -Recurse -Filter cmake.exe | Select-Object -First 1).DirectoryName
+          echo "TOOLCHAIN_BIN=$bin" | Out-File -FilePath $env:GITHUB_ENV -Append
+          Get-ChildItem "$bin\cmake.exe","$bin\ninja.exe","$bin\gcc.exe","$bin\clang.exe","$bin\objdump.exe" -ErrorAction SilentlyContinue
 
       - name: Fetch private assets (LFS)
         uses: actions/checkout@v7
@@ -65,7 +64,7 @@ jobs:
       - name: Verify toolchain
         shell: pwsh
         run: |
-          Get-ChildItem C:\msys64\ucrt64\bin\cmake.exe, C:\msys64\ucrt64\bin\ninja.exe, C:\msys64\ucrt64\bin\gcc.exe
+          Get-ChildItem "$env:TOOLCHAIN_BIN\cmake.exe","$env:TOOLCHAIN_BIN\ninja.exe"
 
       - name: Package
         shell: pwsh
@@ -73,7 +72,7 @@ jobs:
           $biosArg = @()
           if (Test-Path bios.bin) { $biosArg = @("--bios", "bios.bin") }
           python psxrecomp/tools/package_title_release.py --root . --channel ${{ inputs.channel }} `
-            --platform windows --toolchain-bin C:\msys64\ucrt64\bin @biosArg
+            --platform windows --toolchain-bin "$env:TOOLCHAIN_BIN" @biosArg
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
