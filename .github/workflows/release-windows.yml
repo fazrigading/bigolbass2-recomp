@@ -1,0 +1,76 @@
+name: Release (Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Release channel"
+        required: true
+        default: public
+        type: choice
+        options: [public, playtest]
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout (with submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup MSYS2 (MinGW toolchain)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-binutils
+
+      - name: Prepare disc image (private)
+        shell: pwsh
+        env:
+          DISC_URL: ${{ secrets.DISC_URL }}
+          DISC_SHA256: ${{ secrets.DISC_SHA256 }}
+        run: |
+          New-Item -ItemType Directory -Force -Path disc | Out-Null
+          Invoke-WebRequest -Uri $env:DISC_URL -OutFile disc.zip
+          Expand-Archive -Path disc.zip -DestinationPath disc -Force
+          # verify checksum of the cue (optional)
+          if ($env:DISC_SHA256) {
+            $actual = (Get-FileHash "disc/Big Ol' Bass 2 (USA).cue" -Algorithm SHA256).Hash
+            if ($actual -ne $env:DISC_SHA256) { throw "disc checksum mismatch" }
+          }
+
+      - name: Prepare retail BIOS (optional, private)
+        shell: pwsh
+        env:
+          BIOS_BASE64: ${{ secrets.BIOS_BASE64 }}
+        run: |
+          if ($env:BIOS_BASE64) {
+            [IO.File]::WriteAllBytes("bios.bin", [Convert]::FromBase64String($env:BIOS_BASE64))
+          }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $biosArg = @()
+          if (Test-Path bios.bin) { $biosArg = @("--bios", "bios.bin") }
+          python psxrecomp/tools/package_title_release.py --root . --channel ${{ github.event.inputs.channel }} `
+            --platform windows --toolchain-bin C:\msys64\mingw64\bin @biosArg
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BigOlBass2-windows
+          path: |
+            dist/*.zip
+            dist/*.sha256
