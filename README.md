@@ -9,7 +9,7 @@
 A native PC recompilation of the PlayStation 1 title **Big Ol' Bass 2** 
 (SLUS-01259), built with the PSXRecomp framework. Play the game you own on 
 Windows/Linux with higher resolution, widescreen, mods, and more. 
-No game disc or retail BIOS is included — you supply your own.
+No game disc or retail BIOS is included -- you supply your own.
 
 ## 📖 Background
 
@@ -26,9 +26,9 @@ times on ePSXe and Duckstation, with my older brother too.
 I forever thank my father for giving happiness and joyful childhood with 
 Sony Playstation. Rest in heaven, dad.
 
-I saw a lot of game recompilation projects and never saw **Big ol' Bass 2** 
+I saw a lot of game recompilation projects and never saw **Big Ol' Bass 2** 
 anywhere, either in GitHub or results from search engines. So, I decided to recomp 
-it myself using PSXRecomp framework.
+it myself using PSXRecomp framework. I hope you enjoy this game recompilation.
 
 ## 🚧 Project Status
 
@@ -36,9 +36,9 @@ Beta. The game runs as majority-native code on Windows and Linux; overlay
 coverage grows as areas are visited. Internal resolution, widescreen, mods, and
 netplay are supported. Save compatibility and accuracy are ongoing.
 
-## ⬇️ Download & Try
+## ⬇️ Download & Play
 
-1. Grab the latest release for your platform from the Releases page.
+1. Grab the latest release for your platform from the [Releases](releases) page.
 2. Extract the archive and run `BigOlBass2` (Windows) or the Linux build.
 3. When prompted, select your legally owned Big Ol' Bass 2 disc image.
 4. OpenBIOS is bundled, so no BIOS dump is required. Optionally pick a retail
@@ -46,13 +46,13 @@ netplay are supported. Save compatibility and accuracy are ongoing.
 
 ## 🖼️ Screenshots
 
-Screenshots coming soon. Add your captures to `docs/screenshots/` and reference
-them here.
+Screenshots coming soon. 
+<!-- Add captures to `docs/screenshots/` and reference them here. -->
 
 ## ✅ Prerequisites
 
 - A legally obtained Big Ol' Bass 2 disc image (`.cue` + `.bin`, `.iso`, or `.chd`)
-- Windows 10+ or a modern Linux distribution
+- Windows 10+ or a modern Linux distribution (Ubuntu, Debian, Fedora, Arch, etc.)
 - A GPU supporting OpenGL (Vulkan experimental, software fallback available)
 - Optional: a legally obtained retail PS1 BIOS dump (`SCPH1001.BIN`)
 
@@ -63,6 +63,7 @@ them here.
 - Existing saved choices are preserved across updates.
 - Keep your native memory cards and settings when updating.
 
+<!--
 ## ⚙️ Setup
 
 - Launch the executable and choose your disc when prompted.
@@ -79,6 +80,7 @@ them here.
 
 A preloaded Diagnostics mod is included (Input Recording + Input Display). More
 mods can be installed through the launcher's Mods manager as `.psxmod` packages.
+-->
 
 ## ⚖️ Legal
 
