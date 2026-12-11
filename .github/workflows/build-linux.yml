@@ -65,7 +65,7 @@ jobs:
             --platform linux $biosArg
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@7
         with:
           name: BigOlBass2-linux
           path: |
