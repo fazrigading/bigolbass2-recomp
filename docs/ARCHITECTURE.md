@@ -1,6 +1,6 @@
 # Architecture
 
-This repository is a *title project*: game-specific data (`game.toml`, `title.toml`,
+This repository is a Big Ol' Bass 2: game-specific data (`game.toml`, `title.toml`,
 seeds, mods) at the root, with `psxrecomp/` and `recomp-ui/` as root-level
 submodules providing the shared engine and launcher UI.
 

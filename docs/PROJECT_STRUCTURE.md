@@ -2,7 +2,7 @@
 
 ```
 .
-├── CMakeLists.txt          # title build entry (PSXTitle)
+├── CMakeLists.txt          # Big Ol' Bass 2 build entry (PSXTitle)
 ├── game.toml               # title/disc/recompiler/runtime config
 ├── title.toml              # title metadata
 ├── VERSION                 # 0.1.0

@@ -23,9 +23,9 @@ python psxrecomp/tools/package_title_release.py --root . --channel public \
 
 ## Coding Standards
 
-Follow the framework conventions in `psxrecomp/CONTRIBUTING.md` and `CLAUDE.md`:
-generated code is never hand-edited (fix the recompiler and regenerate), and the
-recompiled BIOS is the correctness oracle.
+Follow the framework conventions in `psxrecomp/CONTRIBUTING.md` and 
+`psxrecomp/CLAUDE.md`: generated code is never hand-edited (fix the recompiler 
+and regenerate), and the recompiled BIOS is the correctness oracle.
 
 ## Testing
 
