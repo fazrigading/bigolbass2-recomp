@@ -56,12 +56,23 @@ Screenshots coming soon.
 - A GPU supporting OpenGL (Vulkan experimental, software fallback available)
 - Optional: a legally obtained retail PS1 BIOS dump (`SCPH1001.BIN`)
 
-## 📋 Requirements
+## 📋 System Requirements
 
-- Internal resolution starts at 4x on a fresh profile; 1x–32x choices are subject
-  to your GPU's texture and memory limits.
-- Existing saved choices are preserved across updates.
-- Keep your native memory cards and settings when updating.
+To play the recompiled game:
+
+**Minimum**
+- OS: Windows 10 (64-bit) or a modern Linux distribution (x86_64)
+- CPU: x86-64 dual-core
+- RAM: 4 GB
+- GPU: OpenGL 3.3-capable
+- Storage: ~500 MB plus your disc image
+
+**Recommended**
+- OS: Windows 11 or recent Linux (Ubuntu 22.04+, Fedora, Arch)
+- CPU: x86-64 quad-core
+- RAM: 8 GB
+- GPU: OpenGL 4.5 / Vulkan-capable
+- Storage: 2 GB (for overlays/cache and saves)
 
 <!--
 ## ⚙️ Setup
@@ -82,14 +93,60 @@ A preloaded Diagnostics mod is included (Input Recording + Input Display). More
 mods can be installed through the launcher's Mods manager as `.psxmod` packages.
 -->
 
+## 🔨 Build (from source)
+
+### 🪟️ Windows
+
+1. Install Git, Python 3, CMake, Ninja, and a C/C++ toolchain (MSYS2 MINGW64 or the bundled toolchain).
+2. Place your disc image under `disc/` per `game.toml` and (optional) `SCPH1001.BIN`.
+3. Build:
+   ```powershell
+   python psxrecomp/tools/title.py build --project-root . --mode release --disc <disc.cue> --bios <SCPH1001.BIN>
+   ```
+4. Package:
+   ```powershell
+   python psxrecomp/tools/package_title_release.py --root . --channel public --platform windows --bios <SCPH1001.BIN>
+   ```
+
+### 🐧️ Linux
+
+1. Install build deps:
+
+   Ubuntu/Debian:
+   ```sh
+   sudo apt install git build-essential cmake ninja-build python3 libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libxtst-dev
+   ```
+
+   Fedora:
+   ```sh
+   sudo dnf install git gcc-c++ cmake ninja-build python3 libX11-devel libXrandr-devel libXinerama-devel libXcursor-devel libXi-devel libXext-devel libXfixes-devel libXScrnSaver-devel wayland-devel libxkbcommon-devel mesa-libGL-devel alsa-lib-devel pulseaudio-libs-devel systemd-devel libXtst-devel
+   ```
+2. Place your disc image under `disc/` per `game.toml`.
+3. Build (Executable):
+   ```sh
+   python psxrecomp/tools/title.py build --project-root . --mode release --disc <disc.cue> --bios <SCPH1001.BIN>
+   ```
+4. Package (AppImage):
+   ```sh
+   python psxrecomp/tools/package_title_release.py --root . --channel public --platform linux --bios <SCPH1001.BIN>
+   ```
+
+See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for more details.
+
+## 👨‍💻 For Developers
+
+Technical details (architecture, tech stack, project structure, build/release,
+coding standards, testing, contributing) live in [`docs/`](docs/).
+See also [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## ⚖️ Legal
 
 This project does not include or distribute any copyrighted game disc images,
 retail PS1 BIOS images, or game assets. Users must supply their own legally
 obtained copies. 
 
-The bundled OpenBIOS (MIT-licensed, from PCSX-Redux) is
-distributed under its own notice at `psxrecomp/bios/OpenBIOS.LICENSE`. 
+The bundled OpenBIOS (MIT-licensed, from [PCSX-Redux](https://github.com/pcsx-redux/pcsx-redux)) is
+distributed under its own notice at [psxrecomp/bios/OpenBIOS.LICENSE](psxrecomp/bios/OpenBIOS.LICENSE). 
 
 Release executables contain statically recompiled (machine-translated) builds of the
 original game code.
@@ -102,15 +159,9 @@ original game code.
   launcher and in-game settings UI.
 - [OpenBIOS](https://github.com/grumpycoders/pcsx-redux) — open-source
   PlayStation BIOS (MIT).
-- RetroPortingToolkit collective.
+- [RetroPortingToolkit](https://github.com/RetroPortingToolKit/) collective.
 
 ## 📜 License
 
 PolyForm Noncommercial 1.0.0 — see `LICENSE`.
 Copyright (c) 2026 Fazri Gading.
-
-## 👨‍💻 For Developers
-
-Technical details (architecture, tech stack, project structure, build/release,
-coding standards, testing, contributing) live in [`docs/`](docs/).
-See also [`CONTRIBUTING.md`](CONTRIBUTING.md).
