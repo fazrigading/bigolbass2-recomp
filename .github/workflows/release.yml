@@ -1,0 +1,53 @@
+name: Build & Release (All Platforms)
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Release channel (public or playtest)"
+        required: true
+        default: public
+        type: choice
+        options: [public, playtest]
+
+jobs:
+  windows:
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      channel: ${{ inputs.channel }}
+    secrets: inherit
+
+  linux:
+    uses: ./.github/workflows/build-linux.yml
+    with:
+      channel: ${{ inputs.channel }}
+    secrets: inherit
+
+  publish:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Read version
+        id: ver
+        run: echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Big Ol' Bass 2 v${{ steps.ver.outputs.version }}
+          files: dist/**/*
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
