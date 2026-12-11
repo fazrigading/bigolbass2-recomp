@@ -1,10 +1,14 @@
 # 🎣 Big Ol' Bass 2 (Recompiled)
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
-![Status](https://img.shields.io/badge/status-beta-yellow)
-[![Download](https://img.shields.io/badge/download-latest_release-brightgreen)](releases)
+[![Build & Release (All Platforms)](https://github.com/fazrigading/bigolbass2-recomp/actions/workflows/release.yml/badge.svg)](https://github.com/fazrigading/bigolbass2-recomp/actions/workflows/release.yml)
+[![Build Windows Release](https://github.com/fazrigading/bigolbass2-recomp/actions/workflows/build-windows.yml/badge.svg)](https://github.com/fazrigading/bigolbass2-recomp/actions/workflows/build-windows.yml)
+[![Build Linux Release](https://github.com/fazrigading/bigolbass2-recomp/actions/workflows/build-linux.yml/badge.svg)](https://github.com/fazrigading/bigolbass2-recomp/actions/workflows/build-linux.yml)
+
+![Version](https://img.shields.io/badge/Version-0.1.0-blue)
+![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-orange)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-purple)
+![Status](https://img.shields.io/badge/status-Beta-yellow)
+[![Download](https://img.shields.io/badge/Download-Latest_Release-brightgreen)](releases)
 
 A native PC recompilation of the PlayStation 1 title **Big Ol' Bass 2** 
 (SLUS-01259), built with the PSXRecomp framework. Play the game you own on 
