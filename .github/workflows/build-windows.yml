@@ -30,15 +30,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install MSYS2 + toolchain
+      - name: Setup MSYS2 (MINGW64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          suppress-deprecation-warnings: msystem-mingw64
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-binutils
+            mingw-w64-x86_64-zlib
+            mingw-w64-x86_64-SDL3
+
+      - name: Verify toolchain
         shell: pwsh
         run: |
-          $installer = "msys2-x86_64-latest.exe"
-          Invoke-WebRequest -Uri "https://github.com/msys2/msys2-installer/releases/latest/download/$installer" -OutFile $installer
-          Start-Process -FilePath $installer -ArgumentList "install","--confirm-command","--accept-messages","--root","C:\msys64" -Wait
-          & "C:\msys64\usr\bin\bash.exe" -lc "pacman -Sy --noconfirm && pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-binutils mingw-w64-ucrt-x86_64-zlib"
-          if (-not (Test-Path "C:\msys64\ucrt64\bin\cmake.exe")) { throw "cmake not installed" }
-          echo "TOOLCHAIN_BIN=C:\msys64\ucrt64\bin" | Out-File -FilePath $env:GITHUB_ENV -Append
+          if (-not (Test-Path "C:\msys64\mingw64\bin\cmake.exe")) { throw "cmake not installed" }
+          echo "TOOLCHAIN_BIN=C:\msys64\mingw64\bin" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Fetch private assets (LFS)
         uses: actions/checkout@v7
