@@ -50,6 +50,10 @@ jobs:
           unzip -o disc.zip -d disc
           if [ -f assets/bios.bin ]; then cp assets/bios.bin bios.bin; fi
 
+      - name: Prepare disc (extract boot EXE)
+        run: |
+          python psxrecomp/tools/prepare_disc.py --config game.toml --project-root . "disc/Big Ol' Bass 2 (USA).cue"
+
       - name: Package
         run: |
           biosArg=""
