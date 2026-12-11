@@ -3,9 +3,9 @@
 schema = 1
 
 [product]
-name = "Big_Ol__Bass_2"
+name = "BigOlBass2"
 display_name = "Big Ol' Bass 2"
-exe_name = "Big_Ol__Bass_2"
+exe_name = "BigOlBass2"
 version_file = "VERSION"
 
 [build]
@@ -26,10 +26,10 @@ start_here = "packaging/release/START_HERE.txt"
 files = ["README.md"]
 
 [linux]
-desktop_file = "packaging/linux/Big_Ol__Bass_2.desktop"
+desktop_file = "packaging/linux/BigOlBass2.desktop"
 icon = "psxrecomp/assets/psxrecomp.png"
-payload_dir = "Big_Ol__Bass_2"
-env_prefix = "PSX_BIG_OL__BASS_2"
+payload_dir = "BigOlBass2"
+env_prefix = "PSX_BIGOLBASS2"
 
 [diagnostics]
 game_id = "SLUS-01259"

@@ -1,6 +1,6 @@
 Big Ol' Bass 2 @VERSION@
 
-Launch Big_Ol__Bass_2 on Windows, or the AppImage on Linux, and choose your
+Launch BigOlBass2 on Windows, or the Linux build, and choose your
 legally owned Big Ol' Bass 2 disc when prompted. No game disc or retail BIOS
 image is included. OpenBIOS is bundled.
 
